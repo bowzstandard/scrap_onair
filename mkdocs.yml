@@ -3,5 +3,3 @@ site_url: https://bowzstandard.github.io/scrap_onair/
 theme:
   name: mkdocs
   locale: ja
-hooks:
-  - article_index.py
