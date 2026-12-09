@@ -1,7 +1,4 @@
-from html import escape
-from urllib.parse import quote
-
-from mkdocs.utils import get_relative_url
+from html import escape, unescape
 
 
 def on_page_context(context, *, page, config, nav):
@@ -19,7 +16,8 @@ def on_page_context(context, *, page, config, nav):
 
     items = []
     for article in articles:
-        url = quote(get_relative_url(article.url, page.url), safe="/")
-        title = escape(article.page.title)
+        url = escape(article.url_relative_to(page.file))
+        # MkDocs preserves HTML entities in titles extracted from headings.
+        title = escape(unescape(article.page.title))
         items.append(f'<li><a href="{url}">{title}</a></li>')
     page.content += "<ul>" + "".join(items) + "</ul>"
